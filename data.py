@@ -47,3 +47,49 @@ plt.xlabel("Orçamento")
 plt.ylabel("Receita")
 plt.title("Relação entre orçamento e receita dos filmes")
 plt.show()
+
+
+
+
+
+filmes["vote_average"] = pd.to_numeric(filmes["vote_average"], errors="coerce")
+filmes["vote_count"] = pd.to_numeric(filmes["vote_count"], errors="coerce")
+
+
+print("Correlação nota média x número de votos:", filmes["vote_average"].corr(filmes["vote_count"]))
+
+
+plt.scatter(filmes["vote_average"], filmes["vote_count"])
+plt.xlabel("Nota média")
+plt.ylabel("Número de votos")
+plt.title("Relação entre nota média e número de votos")
+plt.show()
+
+
+
+
+
+
+
+Q1 = filmes["revenue"].quantile(0.25)
+Q3 = filmes["revenue"].quantile(0.75)
+
+IQR = Q3 - Q1
+
+limite_inferior = Q1 - 1.5 * IQR
+limite_superior = Q3 + 1.5 * IQR
+
+plt.boxplot(filmes["revenue"])
+plt.title("Boxplot da receita (antes de remover outliers)")
+plt.ylabel("Receita")
+plt.show()
+
+filmes_sem_outliers = filmes[
+    (filmes["revenue"] >= limite_inferior) &
+    (filmes["revenue"] <= limite_superior)
+]
+
+plt.boxplot(filmes_sem_outliers["revenue"])
+plt.title("Boxplot da receita (depois de remover outliers)")
+plt.ylabel("Receita")
+plt.show()
